@@ -4,41 +4,31 @@
   "name": "my-fullstack-app",
 
   // 项目描述：填写项目用途，可选。
-  // 与 name 一样，不会写入本次生成的 FC conf.jsonc。
   "description": "React 前端、边缘函数和 Express 后端示例",
 
-  // 安装依赖的命令：根据包管理器填写。
-  // 例如 npm install、pnpm install、yarn install。
-  // 显式填写 "" 会跳过依赖安装；此项用于云端构建。
-  "installCommand": "npm install",
+  // EdgeFunction 构建产物入口（启用 edgeFunctionFirst 时必须存在）
+  "entry": "./edge/index.js",
 
-  // 项目构建命令：填写 package.json 中对应的构建脚本。
-  // 本例假设 npm run build 会把前端构建到 dist。
-  // 此项用于云端构建，CLI 不会因读取此配置自动执行它。
+  "installCommand": "npm install",
   "buildCommand": "",
 
-  // EFC 后端配置：仅在项目确实需要并生成 EFC 产物时填写。
-  // 纯静态或仅 EdgeFunction 项目应删除整个 regionFunction。
-  // 此节点不是后端入口配置，也不能替代后端框架检测和构建。
+  // 静态资源目录；不设 notFoundStrategy，避免 SPA 回退吞掉静态未命中
+  "assets": {
+    "directory": "./public"
+  },
+
+  // 路由回归基线：段内多字符 /api/* + 精确段 /api/users + 单字符 /api/v?/users + 排除 !/api/docs/*
+  // 注意 /api/* 会掩盖 ? 规则的独立行为，? 规则隔离验证用变体 ["/api/v?/users"] 单独发布
+  "edgeFunctionFirst": [
+    "/api/users",
+    "/api/*",
+    "/api/v?/users",
+    "!/api/docs/*"
+  ],
+
   "regionFunction": {
-
-    // 实例规格：填写平台支持、且当前套餐允许的规格。
-    // 例如 2C4G；去除首尾空白，保留大小写。
-    // 最终映射为 FC conf.jsonc 中的 spec。
     "instanceType": "1C2G",
-
-    // 最小实例数：填写大于等于 0 的整数。
-    // 显式填写 0 会保留；平台是否允许由后端检查。
     "minInstances": 0,
-
-    // 单实例并发数：填写大于等于 1 的整数。
-    // 应根据应用承载能力和套餐限制设置。
     "concurrency": 10,
-
-    // 请求超时时间，单位为秒：填写 1-86400 的整数。
-    "timeout": 600,
-
-    // 实例闲置超时时间，单位为秒：填写 300-3600 的整数。
-    "idleTimeout": 600
   },
 }
