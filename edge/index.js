@@ -5,7 +5,7 @@ export default {
     if (url.pathname === '/api/edge-env')
       return new Response('EDGE-ENV keys=' + Object.keys(env || {}).join(',') + ' hasAssets=' + !!(env && env.Assets));
     const to = url.searchParams.get('to');
-    const resp = await fetch(to ? new Request('https://placeholder' + to) : request);
+    const resp = await fetch(to ? new URL(to, request.url).toString() : request);
     const body = await resp.text();
     return new Response('EDGE-PASS status=' + resp.status + '\n' + body.slice(0, 300));
   },
