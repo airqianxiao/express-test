@@ -671,6 +671,19 @@ app.post('/api/mns/publish', mnsHandler(async (req, res) => {
   res.status(201).json({ inst, net, topic: target, messageId: r.body && r.body.MessageId });
 }));
 
+// 路由回归留证：X-Route-By 区分 region 响应；/api/sleep 挂住请求供并发超限用例
+app.get('/api/sleep', asyncHandler(async (req, res) => {
+  const ms = Math.min(Math.max(Number(req.query.ms) || 3000, 100), 30000);
+  await new Promise((r) => setTimeout(r, ms));
+  res.set('X-Route-By', 'region').json({ runtime: 'region', path: req.path, sleptMs: ms });
+}));
+app.all('/api/*', (req, res) => {
+  res.set('X-Route-By', 'region').json({ runtime: 'region', path: req.path, method: req.method });
+});
+app.all('/efc/*', (req, res) => {
+  res.set('X-Route-By', 'region').json({ runtime: 'region', path: req.path, method: req.method });
+});
+
 // 全局错误处理中间件（四参数，Express 识别为错误处理器）
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
