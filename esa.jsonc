@@ -20,7 +20,8 @@
   // 路由回归基线：段内多字符 /api/* + 精确段 /api/users + 单字符 /api/v?/users + 排除 !/api/docs/*
   // 注意 /api/* 会掩盖 ? 规则的独立行为，? 规则隔离验证用变体 ["/api/v?/users"] 单独发布
   "edgeFunctionFirst": [
-    "!/api/docs/*"
+    "/*",
+    "!/api/docs/",
   ],
 
   "regionFunction": {
