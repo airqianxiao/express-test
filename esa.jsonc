@@ -25,7 +25,7 @@
   ],
 
   "regionFunction": {
-    "instanceType": "1C2G",
+    "instanceType": "2C4G",
     "minInstances": 0,
     "concurrency": 10,
   },
