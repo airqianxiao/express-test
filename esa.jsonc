@@ -21,5 +21,9 @@
   // 注意 /api/* 会掩盖 ? 规则的独立行为，? 规则隔离验证用变体 ["/api/v?/users"] 单独发布
   "edgeFunctionFirst": false,
 
-  "regionFunction": {},
+  "regionFunction": {
+    "instanceType": "1C2G",
+    "minInstances": 0,
+    "concurrency": 10,
+  },
 }
