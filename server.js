@@ -534,6 +534,15 @@ const MNS_INSTANCES = {
       topic: 'XWPB_MNS_TOPIC_NAME',
     },
   },
+  d9wz: {
+    region: 'frankfurt',
+    vars: {
+      internal: 'D9WZ_MNS_ASSETS_ENDPOINT_INTERNAL',
+      public: 'D9WZ_MNS_ASSETS_ENDPOINT_PUBLIC',
+      region: 'D9WZ_MNS_REGION',
+      topic: 'D9WZ_MNS_TOPIC_NAME',
+    },
+  },
 };
 for (const conf of Object.values(MNS_INSTANCES)) {
   conf.region = process.env[conf.vars.region];
